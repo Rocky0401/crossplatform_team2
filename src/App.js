@@ -5,8 +5,8 @@ import { images } from './images';
 import Login from './components/Login';
 import ShapeProblem from './components/ShapeProblem';
 
-const direction1 = 'arrowright와 doubleCircle와 같은 모양을 찾아 선택해주세요.(중복 가능)';
-const direction2 = 'starHalf와 arrowEastNorth와 같은 모양을 찾아 선택해주세요.(중복 가능)';
+const direction1 = '▶와 ◎와 같은 모양을 찾아 선택해주세요.(중복 선택 가능)';
+const direction2 = '⯪와 ↗와 같은 모양을 찾아 선택해주세요.(중복 선택 가능)';
 
 const shapes1 = [
   { id: '1', image: images.star, answer: false, completed: false },
