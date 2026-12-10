@@ -5,17 +5,17 @@ import { images } from './images';
 import Login from './components/Login';
 import ShapeProblem from './components/ShapeProblem';
 
-const direction1 = '▶와 ◎와 같은 모양을 찾아 선택해주세요.(중복 선택 가능)';
-const direction2 = '⯪와 ↗와 같은 모양을 찾아 선택해주세요.(중복 선택 가능)';
+const direction1 = '△와 ◎와 같은 모양을 찾아 선택해주세요.(중복 선택 가능)';
+const direction2 = '☆와 ↗와 같은 모양을 찾아 선택해주세요.(중복 선택 가능)';
 
 const shapes1 = [
-  { id: '1', image: images.star, answer: false, completed: false },
+  { id: '1', image: images.arrowRightEmpty, answer: false, completed: false },
   { id: '2', image: images.circle, answer: false, completed: false },
   { id: '3', image: images.doubleCircle, answer: true, completed: false }, 
   { id: '4', image: images.radioSquare, answer: false, completed: false },
   { id: '5', image: images.arrowUp, answer: false, completed: false },
-  { id: '6', image: images.arrowUpEmpty, answer: false, completed: false },
-  { id: '7', image: images.arrowRight, answer: true, completed: false }, 
+  { id: '6', image: images.arrowUpEmpty, answer: true, completed: false },
+  { id: '7', image: images.arrowRight, answer: false, completed: false },
   { id: '8', image: images.radioCircle, answer: false, completed: false },
   { id: '9', image: images.radioSquare, answer: false, completed: false },
 ];
@@ -26,10 +26,10 @@ const shapes2 = [
   { id: '3', image: images.arrowRightEmpty, answer: false, completed: false },
   { id: '4', image: images.doubleCircle, answer: false, completed: false },
   { id: '5', image: images.arrowEastNorth, answer: true, completed: false }, 
-  { id: '6', image: images.arrowRight, answer: false, completed: false },
-  { id: '7', image: images.radioCircle, answer: false, completed: false },
+  { id: '6', image: images.radioSquare, answer: false, completed: false },
+  { id: '7', image: images.star, answer: true, completed: false },
   { id: '8', image: images.arrowEastNorth, answer: true, completed: false },
-  { id: '9', image: images.starHalf, answer: true, completed: false }, 
+  { id: '9', image: images.starHalf, answer: false, completed: false },
 ];
 
 const correctAnswers = {
@@ -85,9 +85,9 @@ export default function App() {
   const [answers, setAnswers] = useState({ shape1: false, shape2: false });
 
   const setAnswer = (id, value) => {
-    const current = { shape1: answers.shape1, shape2: answers.shape2 };
-    current[id] = value;
-    setAnswers(current);
+    const newAnswer = { shape1: answers.shape1, shape2: answers.shape2 };
+    newAnswer[id] = value;
+    setAnswers(newAnswer);
   };
 
   const startQuiz = () => {
@@ -98,15 +98,15 @@ export default function App() {
   };
 
   const toggleShape1 = id => {
-    const current = toggle(problem1, id);
-    setProblem1(current);
-    setAnswer('shape1', isCorrect(current));
+    const newShape = toggle(problem1, id);
+    setProblem1(newShape);
+    setAnswer('shape1', isCorrect(newShape));
   };
 
   const toggleShape2 = id => {
-    const current = toggle(problem2, id);
-    setProblem2(current);
-    setAnswer('shape2', isCorrect(current));
+    const newShape = toggle(problem2, id);
+    setProblem2(newShape);
+    setAnswer('shape2', isCorrect(newShape));
   };
 
   return (

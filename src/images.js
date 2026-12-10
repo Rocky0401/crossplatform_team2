@@ -13,7 +13,6 @@ import ArrowRightEmpty from '../assets/icons/arrow_right_empty.png';
 import ArrowEastSouth from '../assets/icons/arrow_east_south.png';
 import ArrowEastNorth from '../assets/icons/arrow_east_north.png';
 
-import Heart from '../assets/icons/heart.png';
 import Star from '../assets/icons/star.png';
 import StarHalf from '../assets/icons/star_half.png';
 
@@ -29,7 +28,6 @@ export const images = {
     arrowRightEmpty: ArrowRightEmpty,
     arrowEastSouth: ArrowEastSouth,
     arrowEastNorth: ArrowEastNorth,
-    heart: Heart,
     star: Star,
     starHalf: StarHalf,
 };
